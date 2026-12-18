@@ -1,0 +1,9 @@
+{
+  "_comment": "Cole o objeto 'mcpServers.astrea' dentro do seu claude_desktop_config.json. macOS: ~/Library/Application Support/Claude/claude_desktop_config.json — Windows: %APPDATA%\\Claude\\claude_desktop_config.json. Reinicie o Claude Desktop. Se o cliente suportar OAuth 2.1, o browser abre automaticamente; senão o agente expõe a tool authenticate (app.mcp.ai/agent-auth).",
+  "mcpServers": {
+    "astrea": {
+      "type": "http",
+      "url": "https://api.mcp.ai/p_astrea"
+    }
+  }
+}

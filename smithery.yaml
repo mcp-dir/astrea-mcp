@@ -1,0 +1,37 @@
+# Smithery configuration for Astrea (Aurum)
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_astrea
+
+name: astrea-mcp
+displayName: "Astrea (Aurum)"
+description: >
+  Conecte o **Astrea (Aurum)**, software jurídico, ao seu agente de IA. Consulte processos, clientes, agenda (audiências, reuniões, prazos e tarefas), andamentos, etiquetas e financeiro (honorários e despesas) — e também organize o escritório: cadastre clientes PF e PJ, abra processos e casos, lance prazos, audiências e tarefas, gere documentos a partir dos seus modelos, etiquete em lote e encerre processos. A IA também lê os comentários da equipe em tarefas, prazos, audiências e andamentos e baixa os anexos. As alterações só acontecem quando você pede.
+
+version: 0.1.2
+license: MIT
+homepage: https://github.com/mcp-dir/astrea-mcp
+repository: https://github.com/mcp-dir/astrea-mcp
+
+tags:
+  - astrea
+  - aurum
+  - juridico
+  - legal
+  - advocacia
+  - law-firm
+  - brazil
+  - read-write
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_astrea
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_astrea/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.

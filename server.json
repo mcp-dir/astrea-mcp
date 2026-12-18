@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/astrea-mcp",
+  "title": "Astrea (Aurum)",
+  "description": "Astrea (Aurum) legal MCP: cases, clients, calendar, deadlines, tasks, documents. Read and write",
+  "version": "0.1.2",
+  "repository": {
+    "url": "https://github.com/mcp-dir/astrea-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_astrea"
+    }
+  ]
+}

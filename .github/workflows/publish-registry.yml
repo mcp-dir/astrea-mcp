@@ -1,0 +1,25 @@
+name: Publish to MCP Registry
+
+# Publica o server.json no registry oficial (registry.modelcontextprotocol.io)
+# com GitHub OIDC: o namespace io.github.mcp-dir/* é autorizado pela própria
+# org, sem token pessoal. Roda a cada release publicada ou à mão.
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Login (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
